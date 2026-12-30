@@ -12,32 +12,57 @@ public_folder: /assets/uploads
 site_url: https://jad3liagha.github.io
 display_url: https://jad3liagha.github.io
 
+media_library:
+  max_file_size: 12582912
+
 singletons:
   - name: works
     label: معرض الأعمال
     file: content/works.json
     fields:
-      - label: الأعمال
+      - label: المشاريع
         name: works
         widget: list
         summary: "{{fields.title}} — {{fields.category}}"
         fields:
-          - { label: اسم العمل, name: title, widget: string }
+          - { label: اسم المشروع, name: title, widget: string }
+          - { label: رابط تعريفي للمشروع, name: slug, widget: string, required: false, hint: اكتب اسماً إنجليزياً قصيراً مثل brand-identity }
           - { label: وصف مختصر, name: description, widget: text, required: false }
           - { label: التصنيف, name: category, widget: select, options: [هوية بصرية, شعارات, مطبوعات, تصميم رقمي, إعلانات, أخرى] }
-          - { label: صورة العمل, name: image, widget: image }
+          - { label: صورة الغلاف, name: image, widget: image }
+          - { label: وصف الصورة, name: image_alt, widget: string, required: false }
           - { label: سنة الإنجاز, name: year, widget: string, required: false }
-          - { label: عمل مميز, name: featured, widget: boolean, default: false }
-          - { label: رابط المشروع, name: link, widget: string, required: false }
+          - { label: العميل أو الجهة, name: client, widget: string, required: false }
+          - { label: دوري في المشروع, name: role, widget: string, required: false }
+          - { label: عنوان دراسة الحالة, name: summary, widget: string, required: false }
+          - { label: تفاصيل المشروع, name: case_study, widget: text, required: false }
+          - { label: صور إضافية, name: gallery, widget: list, field: { label: صورة, name: image, widget: image }, required: false }
+          - { label: رابط خارجي للمشروع, name: link, widget: string, required: false }
+          - { label: ترتيب العرض, name: order, widget: number, required: false, value_type: int }
+          - { label: إظهار في الصفحة الرئيسية, name: featured, widget: boolean, default: false }
 
   - name: profile
-    label: بيانات الصفحة الرئيسية
+    label: بيانات الموقع والتعريف
     file: content/profile.json
     fields:
       - { label: الاسم, name: name, widget: string }
       - { label: المسمى المهني, name: role, widget: string }
-      - { label: العنوان الرئيسي, name: headline, widget: string }
-      - { label: نبذة تعريفية, name: bio, widget: text }
+      - { label: العنوان الرئيسي (استخدم | للفصل بين السطرين), name: headline, widget: string }
+      - { label: المقدمة القصيرة, name: intro, widget: text }
+      - { label: النبذة التعريفية, name: bio, widget: text }
       - { label: البريد الإلكتروني, name: email, widget: string }
       - { label: رابط إنستغرام, name: instagram, widget: string, required: false }
       - { label: رابط Behance, name: behance, widget: string, required: false }
+      - { label: رابط LinkedIn, name: linkedin, widget: string, required: false }
+
+  - name: services
+    label: الخدمات
+    file: content/services.json
+    fields:
+      - label: قائمة الخدمات
+        name: services
+        widget: list
+        summary: "{{fields.title}}"
+        fields:
+          - { label: اسم الخدمة, name: title, widget: string }
+          - { label: وصف الخدمة, name: description, widget: text }
