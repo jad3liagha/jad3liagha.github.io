@@ -12,8 +12,11 @@ public_folder: /assets/uploads
 site_url: https://jad3liagha.github.io
 display_url: https://jad3liagha.github.io
 
-media_library:
-  max_file_size: 12582912
+media_libraries:
+  default:
+    config:
+      max_file_size: 12582912
+      slugify_filename: true
 
 singletons:
   - name: works
