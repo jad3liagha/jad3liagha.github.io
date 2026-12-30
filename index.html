@@ -1,259 +1,181 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
-    <title>Jad Ali Agha | مصمم غرافيك</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        * { font-family: 'Cairo', sans-serif; }
-        body { background: #f9fafb; scroll-behavior: smooth; }
-        .gradient-bg { background: linear-gradient(135deg, #1e2b3c 0%, #0f1a24 100%); }
-        .card-hover { transition: all 0.3s ease; }
-        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -12px rgba(0, 0, 0, 0.15); }
-        .modal-transition { transition: opacity 0.25s ease, visibility 0.25s ease; }
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #e2e8f0; border-radius: 10px; }
-        ::-webkit-scrollbar-thumb { background: #2c3e4e; border-radius: 10px; }
-        .work-img { aspect-ratio: 4 / 3; object-fit: cover; }
-        .logo-img { width: 55px; height: 55px; object-fit: cover; border-radius: 16px; box-shadow: 0 4px 8px rgba(0,0,0,0.05); }
-        .admin-btn-fixed { position: fixed; bottom: 20px; left: 20px; z-index: 40; background: #1e2b3c; color: white; border-radius: 60px; padding: 12px 18px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); backdrop-filter: blur(4px); font-weight: 600; gap: 8px; border: none; cursor: pointer; transition: 0.2s; }
-        .admin-btn-fixed:hover { background: #0f1a24; transform: scale(1.02); }
-        @media (max-width: 640px) { .admin-btn-fixed { padding: 10px 14px; font-size: 0.8rem; } }
-        .payment-card img { max-height: 180px; object-fit: contain; background: white; }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="Jad Ali Agha — مصمم جرافيك. هويات بصرية، شعارات، وتصاميم تواصل بصري.">
+  <meta property="og:title" content="Jad Ali Agha — Graphic Designer">
+  <meta property="og:description" content="أصمّم أفكاراً تُرى وتُحكى.">
+  <title>Jad Ali Agha — مصمم جرافيك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#111;--paper:#f4f3ef;--white:#fff;--muted:#77766f;--line:rgba(17,17,17,.14);--accent:#c8f169;--max:1240px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans Arabic",sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
+    .topbar{height:88px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:12px}.brand-mark{width:46px;height:46px;background:#111;display:grid;place-items:center}.brand-mark svg{width:34px;height:34px}.brand-name{font:800 15px Manrope,sans-serif;letter-spacing:.02em;direction:ltr}.brand-sub{font-size:10px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;direction:ltr}
+    .nav{display:flex;align-items:center;gap:32px;font-size:13px;font-weight:600}.nav a{transition:opacity .2s}.nav a:hover{opacity:.5}.nav-cta{padding:11px 18px;background:var(--ink);color:white!important;border-radius:2px}
+    .hero{min-height:620px;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:48px;padding-block:86px 100px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+    .eyebrow{display:flex;align-items:center;gap:12px;color:var(--muted);font:700 11px Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;direction:ltr;justify-content:flex-start}.eyebrow:before{content:"";width:34px;height:1px;background:var(--ink)}
+    h1{font-size:clamp(48px,7vw,92px);line-height:1.18;letter-spacing:-.055em;margin:28px 0 24px;font-weight:700;max-width:760px}h1 span{display:block;color:#88877f}
+    .hero-copy{font-size:17px;line-height:2;color:#66645e;max-width:570px;margin:0 0 34px}
+    .actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:15px 23px;font-size:13px;font-weight:700;border:1px solid var(--ink);transition:transform .2s,background .2s}.btn:hover{transform:translateY(-3px)}.btn-dark{background:var(--ink);color:white}.btn-light{background:transparent}
+    .hero-art{position:relative;min-height:390px;display:grid;place-items:center}.art-frame{width:min(100%,390px);aspect-ratio:1/1;background:#111;position:relative;display:grid;place-items:center;overflow:hidden}.art-frame:before,.art-frame:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.2);border-radius:50%;width:78%;aspect-ratio:1}.art-frame:after{width:55%}.art-j{font:800 clamp(210px,27vw,330px)/.8 Manrope,sans-serif;color:#f4f3ef;transform:translateY(-9px);letter-spacing:-.12em;position:relative;z-index:1}.art-caption{position:absolute;bottom:22px;right:24px;color:#aaa;font:10px Manrope,sans-serif;letter-spacing:.2em;direction:ltr}.art-index{position:absolute;top:18px;left:20px;color:#aaa;font:11px Manrope,sans-serif;direction:ltr}
+    .section{padding-block:104px;border-bottom:1px solid var(--line)}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:42px}.section-kicker{font:700 11px Manrope,sans-serif;letter-spacing:.18em;color:var(--muted);direction:ltr;text-transform:uppercase}.section-title{font-size:clamp(34px,4vw,54px);line-height:1.25;margin:12px 0 0;letter-spacing:-.04em}.section-note{max-width:340px;color:var(--muted);font-size:14px;line-height:1.9;margin:0}
+    .works-toolbar{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:28px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:transparent;padding:9px 16px;font-size:12px;cursor:pointer;transition:.2s}.filter.active,.filter:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+    .works-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.work-card{background:#e8e7e1;overflow:hidden;position:relative}.work-card[hidden]{display:none}.work-image{width:100%;aspect-ratio:1.35/1;display:block;object-fit:cover;background:#ddd;transition:transform .65s cubic-bezier(.2,.7,.2,1)}.work-card:hover .work-image{transform:scale(1.035)}.work-info{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:20px 21px 22px;background:#fff}.work-info h3{font-size:17px;margin:0 0 5px;font-weight:700}.work-info p{margin:0;color:var(--muted);font-size:12px}.work-category{font:700 10px Manrope,sans-serif;color:#777;direction:ltr;white-space:nowrap}.empty-state{grid-column:1/-1;border:1px dashed var(--line);padding:70px 20px;text-align:center;color:var(--muted);line-height:2}
+    .about-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:80px;align-items:start}.about-aside{background:var(--accent);padding:34px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between}.about-aside strong{font:800 64px Manrope,sans-serif;letter-spacing:-.08em;direction:ltr}.about-aside span{font-size:13px;max-width:170px;line-height:1.8}.about-copy h3{font-size:clamp(26px,3vw,40px);line-height:1.55;margin:0 0 20px;letter-spacing:-.035em}.about-copy p{font-size:15px;line-height:2.1;color:#696861;max-width:700px;margin:0}
+    .services{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:42px}.service{padding:26px 22px 10px 0;border-left:1px solid var(--line)}.service:last-child{border-left:0}.service-no{font:700 11px Manrope,sans-serif;color:var(--muted);direction:ltr}.service h4{font-size:19px;margin:14px 0 8px}.service p{font-size:12px;color:var(--muted);line-height:1.9;margin:0;max-width:250px}
+    .contact{background:#111;color:#f4f3ef;padding:76px 0}.contact-inner{display:flex;align-items:flex-end;justify-content:space-between;gap:40px}.contact .section-kicker{color:#aaa}.contact h2{font-size:clamp(40px,6vw,76px);line-height:1.25;letter-spacing:-.05em;margin:18px 0 14px}.contact p{color:#aaa;font-size:14px;line-height:1.9;margin:0}.contact .btn{border-color:#f4f3ef;color:#111;background:var(--accent);white-space:nowrap}
+    footer{padding:25px 0;display:flex;align-items:center;justify-content:space-between;gap:20px;color:var(--muted);font-size:11px}.footer-brand{font:700 11px Manrope,sans-serif;direction:ltr;color:var(--ink)}
+    .fade{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}.fade.visible{opacity:1;transform:none}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;gap:28px;padding-block:72px}.hero-art{min-height:300px}.art-frame{width:min(75vw,330px)}.art-j{font-size:260px}.about-grid{grid-template-columns:1fr;gap:30px}.about-aside{min-height:220px}.services{grid-template-columns:1fr}.service{border-left:0;border-bottom:1px solid var(--line);padding:22px 0}.section{padding-block:76px}.contact-inner{align-items:flex-start;flex-direction:column}.nav{gap:16px}.nav a:not(.nav-cta){display:none}}
+    @media(max-width:560px){.wrap{width:min(100% - 32px,var(--max))}.topbar{height:72px}.brand-mark{width:40px;height:40px}.brand-name{font-size:13px}.nav-cta{padding:10px 13px}.hero{padding-block:60px 70px;min-height:0}h1{font-size:51px}.hero-copy{font-size:15px}.hero-art{min-height:270px}.art-frame{width:260px}.art-j{font-size:225px}.section-head{display:block}.section-note{margin-top:16px}.works-toolbar{align-items:flex-start;flex-direction:column}.works-grid{grid-template-columns:1fr;gap:16px}.work-info{padding:17px}.contact{padding:62px 0}footer{align-items:flex-start;flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}.fade{opacity:1;transform:none}}
+  </style>
 </head>
-<body class="antialiased">
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#" aria-label="Jad Ali Agha — الرئيسية">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none"><path d="M34 5v23.5c0 8.3-4.9 13-12.1 13-7.1 0-11.9-4.6-11.9-12.2" stroke="#f4f3ef" stroke-width="6" stroke-linecap="square"/><path d="M10 22.5 16 12l6 10.5-6 3.2-6-3.2Z" fill="#c8f169"/><circle cx="16" cy="12" r="2" fill="#f4f3ef"/></svg>
+      </span>
+      <span><span class="brand-name">JAD ALI AGHA</span><span class="brand-sub">GRAPHIC DESIGNER</span></span>
+    </a>
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <a href="#works">الأعمال</a><a href="#about">من أنا</a><a href="#contact" class="nav-cta">لنتحدث ↗</a>
+    </nav>
+  </header>
 
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 md:py-8">
-        
-        <!-- HEADER -->
-        <div class="flex flex-wrap items-center justify-between gap-4 mb-8 pb-2 border-b border-gray-200">
-            <div class="flex items-center gap-3">
-                <div id="logoContainer">
-                    <img id="siteLogo" class="logo-img border border-gray-200 bg-white" alt="شعار الموقع" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%232c3e4e'/%3E%3Ctext x='50' y='67' font-size='42' text-anchor='middle' fill='%23f1c40f' font-weight='bold'%3EJ%3C/text%3E%3C/svg%3E">
-                </div>
-                <div>
-                    <h1 class="text-2xl md:text-3xl font-extrabold text-gray-800">Jad Ali Agha</h1>
-                    <p class="text-gray-500 text-sm">مصمم غرافيك محترف</p>
-                </div>
-            </div>
-            <div class="flex gap-3 text-gray-700 font-medium">
-                <a href="#about" class="hover:text-[#2c3e4e] transition px-2 py-1">نبذة</a>
-                <a href="#works" class="hover:text-[#2c3e4e] transition px-2 py-1">أعمالي</a>
-                <a href="#contact" class="hover:text-[#2c3e4e] transition px-2 py-1">تواصل</a>
-                <a href="#payment" class="hover:text-[#2c3e4e] transition px-2 py-1">طرق الدفع</a>
-            </div>
-        </div>
+  <main>
+    <section class="wrap hero">
+      <div class="hero-content fade">
+        <div class="eyebrow">INDEPENDENT GRAPHIC DESIGNER</div>
+        <h1 id="heroHeadline">أصمّم أفكاراً <span>تُرى وتُحكى.</span></h1>
+        <p class="hero-copy" id="heroBio">أعمل على بناء هويات بصرية وتصاميم تواصل بصري تجمع بين الفكرة الواضحة والتنفيذ المتقن.</p>
+        <div class="actions"><a class="btn btn-dark" href="#works">استكشف أعمالي <span aria-hidden="true">↙</span></a><a class="btn btn-light" id="heroEmail" href="mailto:jad.graphic.designer@gmail.com">تواصل معي <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="hero-art fade" aria-label="علامة حرف J">
+        <div class="art-frame"><span class="art-index">J / 001</span><span class="art-j">J</span><span class="art-caption">IDEAS INTO VISUALS</span></div>
+      </div>
+    </section>
 
-        <!-- ABOUT -->
-        <section id="about" class="gradient-bg rounded-3xl p-6 md:p-10 text-white shadow-xl mb-12">
-            <div class="flex flex-col md:flex-row gap-8 items-center">
-                <div class="flex-1 text-center md:text-right">
-                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Jad Ali Agha</h2>
-                    <p class="text-lg md:text-xl opacity-90 mb-3">مصمم جرافيك بخبرة تمتد لأكثر من 5 سنوات في الهوية البصرية، تصميم المطبوعات، والهوية الرقمية.</p>
-                    <p class="text-base opacity-80 leading-relaxed">أؤمن بأن التصميم الجيد يحكي قصة العلامة التجارية بوضوح وإبداع. أقدم حلولاً بصرية مبتكرة تناسب تطلعات عملائي، وأحرص على التفاصيل التي تصنع الفارق.</p>
-                </div>
-                <div class="flex-shrink-0 bg-white/10 backdrop-blur-sm rounded-2xl p-4 w-40 h-40 flex items-center justify-center">
-                    <i class="fas fa-pen-nib text-6xl text-yellow-300"></i>
-                </div>
-            </div>
-        </section>
+    <section class="wrap section" id="works">
+      <div class="section-head fade"><div><div class="section-kicker">SELECTED PROJECTS / 01</div><h2 class="section-title">أعمال مختارة</h2></div><p class="section-note">مساحة تجمع المشاريع التي تعبّر عن أسلوبي في التفكير والتصميم. كل عمل يبدأ بفكرة وينتهي بتجربة بصرية واضحة.</p></div>
+      <div class="works-toolbar"><div class="filters" id="workFilters" aria-label="تصفية الأعمال"><button class="filter active" data-filter="all">الكل</button></div><span class="section-kicker" id="workCount">0 PROJECTS</span></div>
+      <div class="works-grid" id="worksGrid" aria-live="polite"><div class="empty-state">يتم تحميل الأعمال…</div></div>
+    </section>
 
-        <!-- WORKS -->
-        <section id="works" class="mb-14">
-            <div class="flex justify-between items-center mb-6 flex-wrap gap-3">
-                <h2 class="text-2xl md:text-3xl font-bold text-gray-800 border-r-4 border-[#2c3e4e] pr-4">أعمالي</h2>
-                <button onclick="openAdminModal()" class="bg-gray-800 hover:bg-gray-900 text-white px-5 py-2 rounded-full text-sm font-semibold shadow transition flex items-center gap-2"><i class="fas fa-plus-circle"></i> إدارة الأعمال</button>
-            </div>
-            <div id="worksGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
-                <div class="col-span-full text-center py-12 text-gray-400">جارٍ تحميل الأعمال...</div>
-            </div>
-        </section>
+    <section class="wrap section" id="about">
+      <div class="section-head fade"><div><div class="section-kicker">A LITTLE ABOUT ME / 02</div><h2 class="section-title">الفكرة أولاً،<br>والتفاصيل تصنع الفرق.</h2></div></div>
+      <div class="about-grid fade">
+        <div class="about-aside"><strong>J—</strong><span>وضوح في الفكرة. عناية في التفاصيل. أثر يبقى.</span></div>
+        <div class="about-copy"><h3 id="aboutHeadline">أحوّل الأفكار إلى لغة بصرية متماسكة.</h3><p id="aboutBio">أعمل على بناء هويات بصرية وتصاميم تواصل بصري تجمع بين الفكرة الواضحة والتنفيذ المتقن. أؤمن أن التفاصيل الصغيرة تصنع الفرق الكبير.</p></div>
+      </div>
+      <div class="services fade">
+        <article class="service"><span class="service-no">01 / BRAND</span><h4>الهوية البصرية</h4><p>أنظمة بصرية متكاملة تمنح العلامة شخصية واضحة وحضوراً متناسقاً.</p></article>
+        <article class="service"><span class="service-no">02 / DIGITAL</span><h4>التصميم الرقمي</h4><p>تصاميم للمحتوى الرقمي والمنصات الاجتماعية بأسلوب متماسك.</p></article>
+        <article class="service"><span class="service-no">03 / PRINT</span><h4>المطبوعات والإعلانات</h4><p>مواد بصرية تجمع بين الترتيب الجيد والرسالة المباشرة.</p></article>
+      </div>
+    </section>
 
-        <!-- CONTACT (بالبريد والرقم المطلوبين) -->
-        <section id="contact" class="mb-14 bg-white rounded-2xl shadow-md p-6 md:p-8 border border-gray-100">
-            <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-6 border-r-4 border-[#2c3e4e] pr-4">التواصل معي</h2>
-            <div class="grid md:grid-cols-2 gap-8">
-                <div>
-                    <div class="space-y-4">
-                        <div class="flex items-center gap-4 p-3 bg-gray-50 rounded-xl">
-                            <i class="fas fa-envelope text-2xl text-[#2c3e4e] w-8"></i>
-                            <div><p class="font-bold">البريد الإلكتروني</p><a href="mailto:jad.graphic.designer@gmail.com" class="text-gray-600 hover:text-[#2c3e4e]">jad.graphic.designer@gmail.com</a></div>
-                        </div>
-                        <div class="flex items-center gap-4 p-3 bg-gray-50 rounded-xl">
-                            <i class="fab fa-whatsapp text-2xl text-green-600 w-8"></i>
-                            <div><p class="font-bold">واتساب</p><a href="https://wa.me/963947002969" class="text-gray-600">+963 947 002 969</a></div>
-                        </div>
-                        <div class="flex items-center gap-4 p-3 bg-gray-50 rounded-xl">
-                            <i class="fab fa-instagram text-2xl text-pink-600 w-8"></i>
-                            <div><p class="font-bold">إنستغرام</p><a href="#" class="text-gray-600">@jad_ali_design</a></div>
-                        </div>
-                        <div class="flex items-center gap-4 p-3 bg-gray-50 rounded-xl">
-                            <i class="fas fa-phone-alt text-2xl text-blue-600 w-8"></i>
-                            <div><p class="font-bold">اتصال مباشر</p><a href="tel:+963947002969" class="text-gray-600">+963 947 002 969</a></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="bg-gradient-to-br from-gray-50 to-gray-100 p-5 rounded-2xl">
-                    <h3 class="font-bold text-lg mb-3">أرسل لي رسالة</h3>
-                    <form action="mailto:jad.graphic.designer@gmail.com" method="POST" enctype="text/plain">
-                        <input type="text" name="الاسم" placeholder="اسمك" class="w-full p-3 rounded-xl border border-gray-300 mb-3 focus:outline-none focus:ring-2 focus:ring-[#2c3e4e]" required>
-                        <input type="email" name="البريد" placeholder="بريدك الإلكتروني" class="w-full p-3 rounded-xl border border-gray-300 mb-3 focus:outline-none focus:ring-2 focus:ring-[#2c3e4e]" required>
-                        <textarea name="الرسالة" rows="3" placeholder="نص الرسالة..." class="w-full p-3 rounded-xl border border-gray-300 mb-3 focus:outline-none focus:ring-2 focus:ring-[#2c3e4e]"></textarea>
-                        <button type="submit" class="bg-[#2c3e4e] hover:bg-[#1e2b3c] text-white px-6 py-2 rounded-full w-full font-semibold transition">إرسال <i class="fas fa-paper-plane mr-1"></i></button>
-                    </form>
-                </div>
-            </div>
-        </section>
+    <section class="contact" id="contact"><div class="wrap contact-inner"><div><div class="section-kicker">HAVE A PROJECT IN MIND? / 03</div><h2>لنصنع شيئاً<br>يستحق أن يُرى.</h2><p>للاستفسارات ومناقشة المشاريع، يسعدني استقبال رسالتك.</p></div><a class="btn" id="contactEmail" href="mailto:jad.graphic.designer@gmail.com">ابدأ محادثة <span aria-hidden="true">↗</span></a></div></section>
+  </main>
 
-        <!-- PAYMENT - مع الصور التي رفعتها (شام كاش و MTN كاش) -->
-        <section id="payment" class="mb-14 bg-white rounded-2xl shadow-md p-6 md:p-8 border border-gray-100">
-            <div class="flex justify-between items-center flex-wrap gap-3 mb-6">
-                <h2 class="text-2xl md:text-3xl font-bold text-gray-800 border-r-4 border-[#2c3e4e] pr-4">طرق الدفع</h2>
-                <button onclick="openAdminModal()" class="text-sm bg-gray-100 hover:bg-gray-200 px-4 py-2 rounded-full flex items-center gap-2"><i class="fas fa-edit"></i> تعديل الصور</button>
-            </div>
-            <div class="grid sm:grid-cols-2 gap-8">
-                <!-- Sham Cash: صورة تحتوي اسمك والرمز الذي رفعته -->
-                <div class="bg-gray-50 rounded-2xl p-5 text-center shadow-sm payment-card">
-                    <div class="flex justify-center mb-3"><i class="fas fa-wallet text-3xl text-green-700"></i></div>
-                    <h3 class="text-xl font-bold mb-2">شام كاش</h3>
-                    <div class="mt-3 flex justify-center">
-                        <img id="shamCashImg" class="rounded-xl max-w-full shadow-md border border-gray-200 cursor-pointer" alt="كود محفظة شام كاش" 
-                             src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200' viewBox='0 0 300 200'%3E%3Crect width='300' height='200' fill='%23f0f7e8'/%3E%3Ctext x='50%25' y='30%25' font-size='18' text-anchor='middle' fill='%232a5e2b' font-weight='bold'%3E%25D8%25AC%25D8%25A7%25D8%25AF %25D9%2585%25D8%25A7%25D8%25B2%25D9%2586 %25D8%25B9%25D9%2584%25D9%258A %25D8%25A2%25D8%25BA%25D8%25A7%3C/text%3E%3Ctext x='50%25' y='55%25' font-size='14' text-anchor='middle' fill='%23444'%3E%3C%21%5BCDATA%5Bcae39473ec1428eb1036a8a8b54bc165%5D%5D%3E%3C/text%3E%3Ctext x='50%25' y='80%25' font-size='12' text-anchor='middle' fill='%23666'%3E%25D9%2583%25D9%2588%25D8%25AF %25D8%25A7%25D9%2584%25D9%2585%25D8%25AD%25D9%2581%25D8%25B8%25D8%25A9 %3C/text%3E%3C/svg%3E">
-                    </div>
-                    <p class="text-sm text-gray-500 mt-3">رمز المحفظة: cae39473ec1428eb1036a8a8b54bc165</p>
-                </div>
-                <!-- MTN Cash: صورة تحتوي الرقم الذي رفعته -->
-                <div class="bg-gray-50 rounded-2xl p-5 text-center shadow-sm payment-card">
-                    <div class="flex justify-center mb-3"><i class="fas fa-mobile-alt text-3xl text-blue-700"></i></div>
-                    <h3 class="text-xl font-bold mb-2">MTN كاش</h3>
-                    <div class="mt-3 flex justify-center">
-                        <img id="mtnCashImg" class="rounded-xl max-w-full shadow-md border border-gray-200 cursor-pointer" alt="كود محفظة MTN كاش" 
-                             src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200' viewBox='0 0 300 200'%3E%3Crect width='300' height='200' fill='%23e6f2ff'/%3E%3Ctext x='50%25' y='35%25' font-size='28' text-anchor='middle' fill='%231e3a8a' font-weight='bold'%3EMTN%3C/text%3E%3Ctext x='50%25' y='70%25' font-size='22' text-anchor='middle' fill='%23133c6b' font-family='monospace'%3E8198582131325391%3C/text%3E%3Ctext x='50%25' y='90%25' font-size='12' text-anchor='middle' fill='%23444'%3E%25D8%25B1%25D9%2582%25D9%2585 %25D8%25A7%25D9%2584%25D9%2585%25D8%25AD%25D9%2581%25D8%25B8%25D8%25A9%3C/text%3E%3C/svg%3E">
-                    </div>
-                    <p class="text-sm text-gray-500 mt-3">رقم المحفظة: 8198582131325391</p>
-                </div>
-            </div>
-            <p class="text-center text-xs text-gray-400 mt-5">*يمكنك استبدال هذه الصور بالصور الأصلية عبر لوحة التحكم (زر تعديل الصور).</p>
-        </section>
+  <footer class="wrap"><span>© <span id="yearNow"></span> جميع الحقوق محفوظة</span><span class="footer-brand">JAD ALI AGHA · DESIGN</span><a id="instagramLink" href="https://instagram.com/jad_ali_design" target="_blank" rel="noopener noreferrer">Instagram ↗</a></footer>
 
-        <footer class="border-t border-gray-200 pt-6 pb-4 text-center text-gray-500 text-sm">
-            <p>© 2025 جميع الحقوق محفوظة | <span class="font-semibold">Jad Ali Agha</span> | مصمم جرافيك</p>
-            <p class="text-xs mt-1">حقوق النشر محفوظة لصالح Jad Ali Agha</p>
-        </footer>
-    </main>
+  <script>
+    const $ = (selector) => document.querySelector(selector);
+    const safeText = (value, fallback = "") => typeof value === "string" && value.trim() ? value.trim() : fallback;
+    const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[char]));
+    const imageURL = (value) => {
+      const raw = safeText(value);
+      if (!raw) return "";
+      try { const url = new URL(raw, location.href); return ["https:","http:"].includes(url.protocol) || url.origin === location.origin ? url.href : ""; } catch { return ""; }
+    };
 
-    <!-- ADMIN MODAL (إدارة الأعمال + تحديث صور الدفع والشعار) -->
-    <div id="adminModal" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50 p-4 transition-all opacity-0 invisible modal-transition">
-        <div class="bg-white rounded-2xl w-full max-w-3xl max-h-[85vh] overflow-y-auto shadow-2xl">
-            <div class="sticky top-0 bg-white border-b p-4 flex justify-between items-center">
-                <h3 class="text-xl font-bold text-gray-800"><i class="fas fa-cog ml-2"></i> لوحة التحكم (خاص بي)</h3>
-                <button onclick="closeAdminModal()" class="text-gray-500 hover:text-red-600 text-2xl">&times;</button>
-            </div>
-            <div class="p-5 space-y-8">
-                <!-- إدارة الأعمال -->
-                <div>
-                    <h4 class="text-lg font-bold border-r-4 border-[#2c3e4e] pr-3 mb-4">إدارة الأعمال (إضافة / حذف)</h4>
-                    <div class="bg-gray-50 p-4 rounded-xl mb-4">
-                        <h5 class="font-semibold mb-2">➕ إضافة عمل جديد</h5>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                            <input type="text" id="newWorkTitle" placeholder="عنوان العمل" class="p-2 border rounded-lg">
-                            <textarea id="newWorkDesc" placeholder="وصف مختصر" rows="1" class="p-2 border rounded-lg"></textarea>
-                            <div class="col-span-2 flex gap-3 flex-wrap">
-                                <label class="bg-white border px-3 py-2 rounded-lg cursor-pointer"><i class="fas fa-upload"></i> رفع صورة<input type="file" id="newWorkImageFile" accept="image/*" class="hidden"></label>
-                                <input type="text" id="newWorkImageUrl" placeholder="أو رابط صورة (URL)" class="flex-1 p-2 border rounded-lg">
-                            </div>
-                            <button onclick="addWorkFromAdmin()" class="bg-[#2c3e4e] text-white py-2 rounded-lg">إضافة العمل</button>
-                        </div>
-                    </div>
-                    <div id="worksAdminList" class="space-y-3 max-h-60 overflow-y-auto"></div>
-                </div>
-                <!-- تحديث صور الدفع -->
-                <div class="border-t pt-4">
-                    <h4 class="text-lg font-bold border-r-4 border-[#2c3e4e] pr-3 mb-3">تحديث صور الدفع</h4>
-                    <div class="grid sm:grid-cols-2 gap-5">
-                        <div>
-                            <label class="font-semibold block mb-1">صورة شام كاش (استبدل بالصورة الحقيقية)</label>
-                            <input type="file" id="updateShamCashInput" accept="image/*" class="mb-2">
-                            <button onclick="updateShamCashImage()" class="bg-gray-700 text-white px-3 py-1 rounded text-sm">تحديث الصورة</button>
-                        </div>
-                        <div>
-                            <label class="font-semibold block mb-1">صورة MTN كاش (استبدل بالصورة الحقيقية)</label>
-                            <input type="file" id="updateMtnCashInput" accept="image/*" class="mb-2">
-                            <button onclick="updateMtnCashImage()" class="bg-gray-700 text-white px-3 py-1 rounded text-sm">تحديث الصورة</button>
-                        </div>
-                    </div>
-                </div>
-                <!-- تحديث الشعار -->
-                <div class="border-t pt-4">
-                    <h4 class="text-lg font-bold border-r-4 border-[#2c3e4e] pr-3 mb-3">تحديث الشعار</h4>
-                    <div class="flex items-center gap-4 flex-wrap">
-                        <input type="file" id="updateLogoInput" accept="image/*">
-                        <button onclick="updateLogoImage()" class="bg-gray-800 text-white px-4 py-2 rounded-lg text-sm">تغيير الشعار</button>
-                    </div>
-                </div>
-                <div class="text-xs text-gray-400">*جميع التغييرات تحفظ تلقائياً في المتصفح.</div>
-            </div>
-        </div>
-    </div>
-
-    <button onclick="openAdminModal()" class="admin-btn-fixed flex items-center gap-2"><i class="fas fa-sliders-h"></i> <span>إدارة الموقع</span></button>
-
-    <script>
-        // ---------- STORAGE KEYS ----------
-        const STORAGE_WORKS = "jad_portfolio_works";
-        const STORAGE_SHAM = "jad_sham_cash_img";
-        const STORAGE_MTN = "jad_mtn_cash_img";
-        const STORAGE_LOGO = "jad_logo_img";
-
-        // الأعمال الافتراضية
-        let defaultWorks = [
-            { id: "1", title: "هوية بصرية - ماركة قهوة", description: "تصميم شعار وبطاقات عمل وكتالوجات", image: "https://picsum.photos/id/104/400/300" },
-            { id: "2", title: "ملصق دعائي - مهرجان ثقافي", description: "تصميم جرافيك متكامل بلمسة عصرية", image: "https://picsum.photos/id/106/400/300" },
-            { id: "3", title: "غلاف مجلة فنية", description: "تصميم غلاف احترافي", image: "https://picsum.photos/id/20/400/300" }
-        ];
-
-        let worksArray = [];
-
-        function loadWorks() {
-            const stored = localStorage.getItem(STORAGE_WORKS);
-            if(stored) worksArray = JSON.parse(stored);
-            else { worksArray = defaultWorks.map(w => ({ ...w, id: Date.now() + Math.random() + w.title })); saveWorks(); }
-            renderWorksGrid();
-            renderWorksAdminList();
+    async function loadProfile() {
+      try {
+        const response = await fetch("./content/profile.json", { cache: "no-store" });
+        if (!response.ok) return;
+        const profile = await response.json();
+        const name = safeText(profile.name, "Jad Ali Agha");
+        document.title = name + " — " + safeText(profile.role, "Graphic Designer");
+        $("#heroHeadline").textContent = safeText(profile.headline, "أصمّم أفكاراً تُرى وتُحكى.");
+        $("#heroBio").textContent = safeText(profile.bio);
+        $("#aboutBio").textContent = safeText(profile.bio);
+        $("#aboutHeadline").textContent = "أنا " + name + "، وأحوّل الأفكار إلى لغة بصرية متماسكة.";
+        const email = safeText(profile.email);
+        if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          $("#heroEmail").href = "mailto:" + email;
+          $("#contactEmail").href = "mailto:" + email;
         }
-        function saveWorks() { localStorage.setItem(STORAGE_WORKS, JSON.stringify(worksArray)); }
+        const instagram = safeText(profile.instagram);
+        if (instagram) { const url = imageURL(instagram); if (url) $("#instagramLink").href = url; }
+      } catch (error) { console.warn("Profile content could not be loaded.", error); }
+    }
 
-        function renderWorksGrid() {
-            const grid = document.getElementById("worksGrid");
-            if(!worksArray.length) { grid.innerHTML = `<div class='col-span-full text-center py-12 text-gray-400'>📭 لا توجد أعمال مضافة. أضف أعمالك عبر لوحة الإدارة.</div>`; return; }
-            grid.innerHTML = worksArray.map(work => `
-                <div class="bg-white rounded-2xl shadow-md overflow-hidden card-hover border border-gray-100">
-                    <img src="${work.image}" class="work-img w-full h-52 object-cover" alt="${work.title}" onerror="this.src='https://via.placeholder.com/400x300?text=صورة+غير+متاحة'">
-                    <div class="p-4"><h3 class="font-bold text-lg">${escapeHtml(work.title)}</h3><p class="text-gray-500 text-sm">${escapeHtml(work.description)}</p></div>
-                </div>
-            `).join("");
-        }
-        function renderWorksAdminList() {
-            const container = document.getElementById("worksAdminList");
-            if(!worksArray.length) { container.innerHTML = "<div class='text-gray-400 text-center py-3'>لا يوجد أعمال، أضف أول عمل</div>"; return; }
-            container.innerHTML = worksArray.map(work => `
-                <div class="flex justify-between items-center bg-white p-3 rounded-xl border">
-                    <div class="flex gap-3 items-center">
-                        <img src="${work.image}" class="w-12 h-12 rounded-lg object-cover" onerror="this.src='https://via.placeholder.com/50'">
-                        <div><strong>${escapeHtml(work.title)}</strong><p class="text-xs text-gray-500">${escapeHtml(work.description.substring(0,50))}</p></div>
-                    </div>
-                    <button onclick="deleteWorkById('${work.id}')" class="text-red-500 hover:text-red-700 text-lg px-3"><i class="fas fa-trash-alt"></i></button>
-                </div>
-            `).join("");
-        }
+    function renderWorks(items) {
+      const grid = $("#worksGrid");
+      const valid = Array.isArray(items) ? items.filter(item => item && safeText(item.title) && imageURL(item.image)) : [];
+      $("#workCount").textContent = String(valid.length).padStart(2,"0") + " PROJECTS";
+      if (!valid.length) {
+        grid.innerHTML = '<div class="empty-state">معرض الأعمال قيد التجهيز.<br>ستظهر هنا المشاريع التي تتم إضافتها من لوحة الإدارة.</div>';
+        $("#workFilters").innerHTML = '<button class="filter active" data-filter="all">الكل</button>';
+        return;
+      }
+      const categories = [...new Set(valid.map(item => safeText(item.category, "أخرى")))];
+      $("#workFilters").innerHTML = '<button class="filter active" data-filter="all">الكل</button>' + categories.map(category => '<button class="filter" data-filter="' + escapeHTML(category) + '">' + escapeHTML(category) + '</button>').join("");
+      grid.innerHTML = valid.map((item,index) => {
+        const category = safeText(item.category, "أخرى");
+        const title = escapeHTML(item.title);
+        const description = escapeHTML(safeText(item.description, ""));
+        const image = escapeHTML(imageURL(item.image));
+        const link = imageURL(item.link);
+        const card = '<article class="work-card fade" data-category="' + escapeHTML(category) + '">' +
+          (link ? '<a href="' + escapeHTML(link) + '" target="_blank" rel="noopener noreferrer" aria-label="عرض ' + title + '">' : '<div>') +
+          '<img class="work-image" src="' + image + '" alt="' + title + '" loading="lazy">' +
+          (link ? '</a>' : '</div>') +
+          '<div class="work-info"><div><h3>' + title + '</h3><p>' + description + '</p></div><span class="work-category">' + escapeHTML(category) + '</span></div></article>';
+        return card;
+      }).join("");
+      $("#workFilters").querySelectorAll(".filter").forEach(button => button.addEventListener("click", () => {
+        $("#workFilters").querySelectorAll(".filter").forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        const filter = button.dataset.filter;
+        grid.querySelectorAll(".work-card").forEach(card => { card.hidden = filter !== "all" && card.dataset.category !== filter; });
+      }));
+      observeFade();
+    }
 
-        function addWorkFromAdmin() {
-            let title = document.getElementById("newWorkTitle").value;
-            let desc = document.getElementById("newWorkDesc").value;
-            const file = document.getElementById("newWorkImageFile").files[0];
-            const url = document.getElementById("newWorkImageUrl").value.trim();
-            if(file) fileToDataURL(file, dataUrl => { addWorkInternal(title, desc, dataUrl); cl
+    async function loadWorks() {
+      try {
+        const response = await fetch("./content/works.json", { cache: "no-store" });
+        if (!response.ok) throw new Error("Works file unavailable");
+        const data = await response.json();
+        renderWorks(data.works);
+      } catch (error) {
+        $("#worksGrid").innerHTML = '<div class="empty-state">تعذّر تحميل معرض الأعمال حالياً. يرجى المحاولة لاحقاً.</div>';
+        console.warn("Works could not be loaded.", error);
+      }
+    }
+
+    function observeFade() {
+      const elements = document.querySelectorAll(".fade:not(.visible)");
+      if (!("IntersectionObserver" in window)) { elements.forEach(el => el.classList.add("visible")); return; }
+      const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add("visible"); observer.unobserve(entry.target); }
+      }), { threshold: .12 });
+      elements.forEach(el => observer.observe(el));
+    }
+
+    $("#yearNow").textContent = new Date().getFullYear();
+    loadProfile();
+    loadWorks();
+    observeFade();
+  </script>
+</body>
+</html>
