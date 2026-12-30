@@ -4,8 +4,7 @@ backend:
   repo: jad3liagha/jad3liagha.github.io
   branch: main
   auth_type: additions
-  # Replace this URL after deploying Sveltia CMS Additions to your Cloudflare account.
-  base_url: https://YOUR-SVELTIA-ADDITIONS-WORKER.workers.dev
+  base_url: https://sveltia-cms-additions.jad-designer.workers.dev
 
 media_folder: assets/uploads
 public_folder: /assets/uploads
