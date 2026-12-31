@@ -112,6 +112,7 @@ export default {async fetch(request,env){
   try{
    const s=await getSession(request,db);if(!s)return json({ok:false,error:"unauthorized"},401,cors);
    const b=await request.json(),slug=String(b.slug||"").trim().toLowerCase(),title=String(b.title||"").trim(),summary=String(b.summary||"").trim(),image=String(b.image||"").trim(),status=b.status==="published"?"published":"draft";
+   if(s.role==="editor"&&status==="published")return json({ok:false,error:"editor_cannot_publish"},403,cors);
    if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)||!title||title.length>180||summary.length>6000)return json({ok:false,error:"invalid_project"},400,cors);
    if(image){let u;try{u=new URL(image)}catch{return json({ok:false,error:"invalid_project_image"},400,cors)}if(!["https:","http:"].includes(u.protocol))return json({ok:false,error:"invalid_project_image"},400,cors)}
    const id=crypto.randomUUID(),t=now(),body={description:summary,image,category:String(b.category||"").trim().slice(0,100),year:String(b.year||"").trim().slice(0,4),client:String(b.client||"").trim().slice(0,160),role:String(b.role||"").trim().slice(0,160),case_study:String(b.case_study||"").trim().slice(0,10000),link:String(b.link||"").trim().slice(0,2000),featured:!!b.featured};
@@ -126,6 +127,7 @@ export default {async fetch(request,env){
   try{
    const s=await getSession(request,db);if(!s)return json({ok:false,error:"unauthorized"},401,cors);
    const b=await request.json(),slug=String(b.slug||"").trim().toLowerCase(),title=String(b.title||"").trim(),summary=String(b.summary||"").trim(),image=String(b.image||"").trim(),status=b.status==="published"?"published":"draft",t=now();
+   if(s.role==="editor"&&status==="published")return json({ok:false,error:"editor_cannot_publish"},403,cors);
    if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)||!title||title.length>180||summary.length>6000)return json({ok:false,error:"invalid_project"},400,cors);
    if(image){let u;try{u=new URL(image)}catch{return json({ok:false,error:"invalid_project_image"},400,cors)}if(!["https:","http:"].includes(u.protocol))return json({ok:false,error:"invalid_project_image"},400,cors)}
    const current=await db.prepare("SELECT body_json FROM content_items WHERE id=? AND content_type='project'").bind(pm[1]).first();
