@@ -58,8 +58,19 @@ export default {async fetch(request,env){
   let body;try{body=await request.json()}catch{return json({ok:false,error:"invalid_json"},400,cors)}
   const email=String(body.email||"").trim().toLowerCase(),password=body.password;
   if(!validEmail(email)||typeof password!=="string"||password.length>128)return json({ok:false,error:"invalid_credentials"},401,cors);
-  try{const user=await db.prepare("SELECT id,email,password_hash,role,status,is_owner FROM admin_users WHERE email=?").bind(email).first();
-   if(!user||user.status!=="active"||!await verifyPassword(password,user.password_hash))return json({ok:false,error:"invalid_credentials"},401,cors);
+  try{
+   const ip=request.headers.get("CF-Connecting-IP")||"unknown";
+   const rateKey=await sha("login:"+email+"|"+ip);
+   const rate=await db.prepare("SELECT attempts,window_started_at,locked_until FROM login_rate_limits WHERE bucket_key=?").bind(rateKey).first();
+   const current=Date.now(),windowStart=rate?Date.parse(rate.window_started_at):0,lockedUntil=rate?.locked_until?Date.parse(rate.locked_until):0;
+   if(lockedUntil>current)return json({ok:false,error:"too_many_attempts",retryAfterSeconds:Math.ceil((lockedUntil-current)/1000)},429,cors);
+   const user=await db.prepare("SELECT id,email,password_hash,role,status,is_owner FROM admin_users WHERE email=?").bind(email).first();
+   if(!user||user.status!=="active"||!await verifyPassword(password,user.password_hash)){
+    const inWindow=rate&&current-windowStart<900000,attempts=inWindow?Number(rate.attempts)+1:1,started=inWindow?rate.window_started_at:now(),lock=attempts>=5?new Date(current+900000).toISOString():null;
+    await db.prepare("INSERT INTO login_rate_limits (bucket_key,attempts,window_started_at,locked_until,updated_at) VALUES (?,?,?,?,?) ON CONFLICT(bucket_key) DO UPDATE SET attempts=excluded.attempts,window_started_at=excluded.window_started_at,locked_until=excluded.locked_until,updated_at=excluded.updated_at").bind(rateKey,attempts,started,lock,now()).run();
+    return json({ok:false,error:lock?"too_many_attempts":"invalid_credentials",...(lock?{retryAfterSeconds:900}:{})},lock?429:401,cors);
+   }
+   await db.prepare("DELETE FROM login_rate_limits WHERE bucket_key=?").bind(rateKey).run();
    const token=randomToken(32),created=now(),expires=new Date(Date.now()+SESSION_HOURS*3600000).toISOString();
    await db.prepare("INSERT INTO admin_sessions (token_hash,admin_id,created_at,expires_at,user_agent) VALUES (?,?,?,?,?)").bind(await sha(token),user.id,created,expires,(request.headers.get("user-agent")||"").slice(0,250)).run();
    await db.prepare("UPDATE admin_users SET last_login_at=?,updated_at=? WHERE id=?").bind(created,created,user.id).run();
