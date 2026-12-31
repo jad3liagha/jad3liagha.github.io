@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#101812">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#070a10">
 <title>إدارة الموقع | Jad Ali Agha</title>
 <style>
 :root{color-scheme:light;--ink:#172019;--muted:#758078;--line:#e4e9e3;--green:#315d42;--soft:#edf3ed;--paper:#f7f8f5}
@@ -52,6 +52,20 @@ button.primary:hover{transform:translateY(-1px);box-shadow:0 10px 20px #315d4228
 .notice{border-radius:11px}
 footer{padding-top:22px}
 @media(max-width:700px){main{padding:34px 0 52px}.top{height:72px}.admin-brand img{width:40px;height:40px}.dashboard{padding:19px}.dashnav{margin-inline:-2px}.workrow{align-items:flex-start}.workrow button{flex-shrink:0}}
+
+/* Dark-blue workspace theme */
+:root{color-scheme:dark;--ink:#f1f6fc;--muted:#9aaabd;--line:rgba(220,235,255,.14);--green:#68caff;--soft:#10263a;--paper:#070a10}
+body{background:radial-gradient(ellipse at 10% 0%,#10253a 0,transparent 36%),#070a10!important;color:var(--ink)!important}
+.top{border-bottom-color:var(--line)!important}.admin-brand span{color:#f2f7fc}.admin-brand small{color:#91a5ba!important}
+.panel,.tile,.dashnav button,.tab,.logout,.workrow,.editor input,.editor textarea,.editor select{background:#0c1420!important;color:#eff6ff!important;border-color:var(--line)!important;box-shadow:none}
+.panel{box-shadow:0 20px 70px rgba(0,0,0,.25)!important}.intro h1,.dashboard h2,.dashboard h3{color:#f3f8ff!important}
+.intro p,.hint,.tile span,.workrow small{color:#9aabbe!important}.eyebrow{color:#83d6ff!important}
+.tab[aria-selected=true],.dashnav button.active{background:#12324b!important;border-color:#4aaee5!important;color:#bdeaff!important}
+button.primary{background:#69caff!important;color:#06111b!important}
+input:focus,.editor input:focus,.editor textarea:focus,.editor select:focus{border-color:#69caff!important;box-shadow:0 0 0 3px rgba(105,202,255,.13)!important}
+.notice{background:#102b40!important;color:#a9e3ff!important}.notice.error{background:#3a1c24!important;color:#ffb6b6!important}
+.logout,.workrow button{background:#0c1420!important;color:#d9e8f7!important;border-color:var(--line)!important}
+footer{color:#8193a7!important}
 </style></head>
 <body>
 <header class="wrap top"><a class="brand admin-brand" href="../" aria-label="العودة إلى الموقع"><img src="../assets/brand-mark.svg" width="48" height="48" alt=""><span>JAD / CONTROL<small>مساحة إدارة الموقع الشخصي</small></span></a><button id="logout" class="logout hide">تسجيل الخروج</button></header>
