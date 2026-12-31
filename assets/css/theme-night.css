@@ -46,3 +46,23 @@ body{background:var(--paper)!important;color:var(--ink)!important}
 .contact-method small{color:#80d2ff!important}.contact-method b{color:#eaf5ff!important}
 a:focus-visible,button:focus-visible{outline:2px solid #70ceff!important;outline-offset:3px}
 @media(max-width:700px){.hero{min-height:auto;padding-top:68px;padding-bottom:80px}.hero-visual{min-height:360px}.primary-nav{background:#080e17!important;border:1px solid var(--line)!important}.page-hero{padding-top:68px!important}}
+
+
+/* Homepage refinement — closer to the approved MagicPath composition */
+.hero{position:relative;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:clamp(34px,6vw,88px)}
+.hero-copy{position:relative;z-index:2}
+.hero-copy h1{letter-spacing:-.045em;line-height:1.28}
+.hero-description{max-width:570px;line-height:2.05}
+.hero-proof{display:flex;flex-wrap:wrap;gap:clamp(18px,3vw,42px);margin-top:42px;padding-top:20px;border-top:1px solid var(--line)}
+.hero-proof>div{display:grid;gap:5px}
+.hero-proof b{font:700 25px/1 Manrope,sans-serif;color:#f4f8fc;letter-spacing:-.04em}
+.hero-proof span{font-size:11px;color:#8292a5}
+.hero-note{margin-top:24px}
+.hero-visual{isolation:isolate;overflow:hidden;box-shadow:0 28px 90px rgba(0,0,0,.32),inset 0 0 80px rgba(57,158,220,.06)}
+.visual-glow{position:absolute;z-index:-1;width:70%;aspect-ratio:1;left:-18%;top:8%;border-radius:50%;background:rgba(30,145,220,.18);filter:blur(75px)}
+.visual-ring.ring-three{width:44%;aspect-ratio:1;border:1px solid rgba(117,207,255,.16);border-radius:50%;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.visual-letter{font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-.12em;text-shadow:0 0 60px rgba(93,193,245,.12)}
+.visual-stamp{backdrop-filter:blur(12px)}
+.visual-caption{letter-spacing:.18em}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:35px}.hero-visual{width:min(100%,520px);justify-self:center}}
+@media(max-width:680px){.hero-proof{gap:24px;margin-top:30px}.hero-proof b{font-size:22px}.hero-visual{width:100%}.visual-ring.ring-three{width:44%}}
