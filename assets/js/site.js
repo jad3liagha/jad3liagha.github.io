@@ -158,7 +158,7 @@
       .sort((a,b) => Number(a.order || 999) - Number(b.order || 999));
     const shown = Number.isInteger(limit) ? chosen.slice(0, limit) : chosen;
     if (!shown.length) {
-      grid.innerHTML = '<div class="empty-project"><b>مساحة أعمالك تبدأ من هنا.</b>ستظهر هنا المشاريع التي تضيفها عبر لوحة الإدارة.<br><a href="admin/">إضافة أول مشروع ↗</a></div>';
+      grid.innerHTML = '<div class="empty-project"><b>مساحة أعمالك تبدأ من هنا.</b>ستظهر هنا المشاريع التي تضيفها عبر لوحة الإدارة.<br><a href="admin-v2/">إضافة أول مشروع ↗</a></div>';
       if (countRoot) countRoot.textContent = "00 PROJECTS";
       return;
     }
