@@ -208,13 +208,17 @@
 
   async function init() {
     setupNavigation();
-    const [profile, worksData, servicesData] = await Promise.all([
+    const [fallbackProfile, fallbackWorks, fallbackServices, liveContent] = await Promise.all([
       fetchJSON("content/profile.json", {}),
       fetchJSON("content/works.json", {works:[]}),
-      fetchJSON("content/services.json", {services:[]})
+      fetchJSON("content/services.json", {services:[]}),
+      fetchJSON("https://jad-portfolio-api.jad-designer.workers.dev/api/public/content", null)
     ]);
-    applyProfile(profile);
-    renderServices(servicesData);
+    const profile = liveContent && liveContent.ok ? liveContent.profile : fallbackProfile;
+    const worksData = liveContent && liveContent.ok ? {works:liveContent.works || []} : fallbackWorks;
+    const servicesData = liveContent && liveContent.ok ? liveContent.services : fallbackServices;
+    applyProfile(profile || {});
+    renderServices(servicesData || {services:[]});
     const works = Array.isArray(worksData.works) ? worksData.works : [];
     if (page === "home") renderProjects(works, $("#homeProjects"), 4, $("#homeFilters"), null, true);
     if (page === "works") renderProjects(works, $("#archiveProjects"), null, $("#archiveFilters"), $("#archiveCount"), false);
