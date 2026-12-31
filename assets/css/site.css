@@ -298,3 +298,14 @@ h1 em,h2 em{font-style:normal;color:#82954c}
  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
  .reveal{opacity:1;transform:none}
 }
+/* Brand and interaction polish */
+.brand img{object-fit:contain}
+.brand{transition:opacity .2s}
+.brand:hover{opacity:.82}
+.site-header{border-radius:4px}
+.primary-nav a,.button,.text-link{transition:color .2s,background .2s,transform .2s}
+.button:hover{transform:translateY(-2px)}
+.project-card{transition:transform .25s ease}
+.project-card:hover{transform:translateY(-4px)}
+.project-visual{border:1px solid rgba(23,26,21,.07)}
+@media(max-width:680px){.site-header{border-radius:4px}}
