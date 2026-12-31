@@ -1,0 +1,48 @@
+/* Night-blue portfolio identity inspired by the approved MagicPath direction */
+:root{--paper:#070a10;--paper-2:#0d1420;--ink:#f3f6fb;--muted:#9aa8b8;--line:rgba(222,235,255,.13);--lime:#65c8ff;--dark:#05070b;--white:#0b111a;--max:1240px}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--paper)!important;color:var(--ink)!important}
+.site-header{background:rgba(5,8,13,.9)!important;border-bottom:1px solid var(--line)!important;backdrop-filter:blur(18px)}
+.brand-copy b,.brand-copy small{color:var(--ink)!important}.brand-copy small{opacity:.48}
+.primary-nav a{color:#aab6c5!important}.primary-nav a:hover,.primary-nav a[aria-current=page]{color:#8bd8ff!important}
+.primary-nav .nav-contact{border:1px solid rgba(101,200,255,.55)!important;color:#9cddff!important;background:transparent!important}
+.menu-toggle{border-color:var(--line)!important}
+.hero{min-height:690px}.hero-copy h1,.page-hero h1{color:#f4f7fc!important}
+.hero-copy h1 em,.page-hero h1 em,.section-heading h2 em,.manifesto-copy h2 em,.contact-banner h2 em{color:#68caff!important}
+.eyebrow,.eyebrow-dot{color:#78d0ff!important}.eyebrow-dot{background:#68caff!important}
+.hero-description,.section-aside,.page-hero>p:last-child,.service-card p,.about-card-copy>p:not(.eyebrow),.manifesto-copy>p,.contact-banner-action p{color:#a3afbf!important}
+.hero-visual{background:linear-gradient(145deg,#10263b,#0b111b 55%,#05070a)!important;border:1px solid rgba(104,202,255,.18)}
+.visual-grid{opacity:.22}.visual-ring{border-color:rgba(117,207,255,.2)!important}.visual-letter{color:#d8f3ff!important}.visual-letter span{color:#68caff!important}
+.visual-stamp{background:#0b1724!important;border:1px solid rgba(104,202,255,.25)!important;color:#9bdfff!important}
+.visual-caption,.hero-index{color:#7f91a5!important}
+.intro-band{background:#0d1723!important;color:#eaf6ff!important;border-block:1px solid var(--line)}
+.intro-band strong{color:#70ceff!important}
+.section-block,.archive-section,.page-about-intro,.contact-page-layout{background:transparent!important}
+.section-heading h2,.page-hero h1,.about-statement{color:#f1f5fb!important}
+.project-card,.project-item,.service-card,.about-card,.principle,.contact-method,.project-detail,.archive-toolbar{background:#0c131d!important;border-color:var(--line)!important;color:var(--ink)!important}
+.project-card,.project-item{box-shadow:0 12px 40px rgba(0,0,0,.18)}
+.project-card:hover,.project-item:hover{border-color:rgba(104,202,255,.45)!important}
+.service-card{border:1px solid var(--line)!important}.service-card>span,.principle>span{color:#70caff!important}
+.manifesto-section{background:#0a111a!important;color:#f2f7fc!important;border-block:1px solid var(--line)}
+.manifesto-copy h2{color:#f2f7fc!important}.manifesto-number,.manifesto-label{color:#8da0b4!important}
+.manifesto-symbol{color:#183b56!important}
+.about-card{box-shadow:0 18px 60px rgba(0,0,0,.22)!important}
+.about-card-side{background:linear-gradient(145deg,#102a42,#080d14)!important;color:#e7f7ff!important}
+.about-card-copy h2{color:#f4f7fb!important}.about-card-copy p{color:#a3afbf!important}
+.button-dark,.button-lime{background:#69caff!important;color:#06111b!important;border-color:#69caff!important}
+.button-outline{color:#d7efff!important;border-color:rgba(105,202,255,.45)!important}
+.text-link{color:#8bd8ff!important}.text-link-light{color:#8bd8ff!important}
+.filter-chip{background:#0b121c!important;border-color:var(--line)!important;color:#aab7c6!important}
+.filter-chip.is-active{background:#12304a!important;border-color:#4db8f1!important;color:#bceaff!important}
+.empty-project{color:#9baabd!important;border-color:var(--line)!important}
+.contact-banner{background:#0b1724!important;color:#f4f8fc!important;overflow:hidden}
+.contact-banner h2{color:#f3f7fc!important}.contact-orbit{color:rgba(105,202,255,.08)!important}
+.site-footer{background:#05080d!important;color:#f1f6fc!important;border-top:1px solid var(--line)!important}
+.site-footer p,.footer-bottom,.back-top{color:#91a0b2!important}.footer-bottom{border-top-color:var(--line)!important}
+.page-hero{padding-top:100px!important;padding-bottom:72px!important}
+.page-hero>p:last-child{max-width:680px;line-height:2}
+.archive-count{color:#8ca0b5!important}
+.contact-page-layout h2{color:#f1f6fc!important}.contact-page-layout>div>p:not(.eyebrow){color:#9eacbd!important}
+.contact-method small{color:#80d2ff!important}.contact-method b{color:#eaf5ff!important}
+a:focus-visible,button:focus-visible{outline:2px solid #70ceff!important;outline-offset:3px}
+@media(max-width:700px){.hero{min-height:auto;padding-top:68px;padding-bottom:80px}.hero-visual{min-height:360px}.primary-nav{background:#080e17!important;border:1px solid var(--line)!important}.page-hero{padding-top:68px!important}}
